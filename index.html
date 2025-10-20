@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Gửi em – Phương</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #f4e4d4, #ecd9c6);
+            font-family: "Times New Roman", serif;
+            overflow: hidden;
+        }
+        .container {
+            text-align: center;
+            margin-top: 80px;
+        }
+        .card {
+            width: 60%;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+        h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #5a4635;
+        }
+        .btn {
+            margin-top: 15px;
+            padding: 10px 30px;
+            background: #c49a6c;
+            border: none;
+            border-radius: 20px;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+        .btn:hover {
+            background: #a67b52;
+        }
+        #message {
+            margin-top: 20px;
+            text-align: left;
+            font-size: 18px;
+            color: #5a4635;
+            line-height: 1.6;
+            display: none;
+            white-space: pre-line;
+        }
+        .signature {
+            margin-top: 20px;
+            font-size: 20px;
+            font-style: italic;
+            color: #705a4a;
+            display: none;
+            text-align: right;
+        }
+        .flower {
+            position: fixed;
+            top: -10px;
+            color: #d8b6a3;
+            opacity: 0.9;
+            animation: fall linear forwards;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h1>Gửi em gái anh – Phương</h1>
+        <p>Nhân ngày 20/10…</p>
+        <button class="btn" onclick="showText()">Xem lời chúc</button>
+
+        <div id="message"></div>
+        <div id="signature" class="signature">Thương em,<br>— Anh trai iu của em gái anh</div>
+    </div>
+</div>
+
+<script>
+    const fullMessage = 
+`Em gái à,
+
+Chúc em gái của anh một ngày 20/10 thật dịu dàng và bình yên như chính nụ cười của em. Mong em luôn giữ trong tim mình những ước mơ đẹp, sống thật hạnh phúc và mạnh mẽ với điều em chọn. Dù thời gian có trôi nhanh đến đâu, em vẫn mãi là cô bé ngày nào – người mà anh luôn muốn chở che và tự hào.
+
+Chúc em luôn rạng rỡ… như bầu trời sau mưa, như kỷ niệm đẹp của tuổi thơ hai anh em mình. Thương em nhiều!`;
+
+    function showText() {
+        const msg = document.getElementById("message");
+        const btn = document.querySelector(".btn");
+        msg.style.display = "block";
+        btn.style.display = "none";
+        typeText(fullMessage, msg, () => {
+            document.getElementById("signature").style.display = "block";
+        });
+        startFlowers();
+    }
+
+    function typeText(text, element, callback) {
+        let index = 0;
+        function typing() {
+            if (index < text.length) {
+                element.innerHTML += text[index];
+                index++;
+                setTimeout(typing, 35);
+            } else {
+                if (callback) callback();
+            }
+        }
+        typing();
+    }
+
+    function createFlower(){
+        const el = document.createElement('div');
+        el.className = 'flower';
+        el.textContent = '❀';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.fontSize = (14 + Math.random() * 10) + 'px';
+        el.style.animationDuration = (3 + Math.random() * 4) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 7000);
+    }
+    function startFlowers(){
+        if (window._flowerInterval) return;
+        window._flowerInterval = setInterval(createFlower, 700);
+    }
+</script>
+
+</body>
+</html>
